@@ -1,0 +1,28 @@
+[project]
+name = "tc-uap"
+version = "1.0.0"
+description = "TC-UAP: Temporally Consistent Universal Adversarial Perturbations for video protection against reference- and tuning-based customization"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.7",
+    "numpy",
+    "opencv-python",
+    "tqdm",
+    "imageio-ffmpeg",
+    "torchmetrics[image]>=1.4",
+    "diffusers>=0.35",
+]
+
+[project.optional-dependencies]
+# LTX-2 / LTX-2.3 video VAE. Pinned: later ltx-core releases replaced the
+# SingleGPUModelBuilder loader used in tc_uap/vae/ltx.py.
+ltx = ["ltx-core @ git+https://github.com/Lightricks/LTX-2.git@9377758131b1ffde4b7f766804590a6617bf2ab9#subdirectory=packages/ltx-core"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["tc_uap*"]

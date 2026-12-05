@@ -1,0 +1,17 @@
+__pycache__/
+*.py[oc]
+*.egg-info/
+build/
+dist/
+.venv/
+.idea/
+.vscode/
+.DS_Store
+
+# models, data and results
+checkpoints/
+data/
+outputs/
+*.pt
+*.safetensors
+*.mp4
